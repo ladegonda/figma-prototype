@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>26RP00716 | Student Marks Appeal System</title>
+<style>
+:root{--bg:#f4f7fb;--surface:#fff;--text:#172033;--muted:#667085;--line:#e5eaf2;--primary:#2457c5;--primary2:#173f99;--soft:#eaf0ff;--good:#16845b;--warn:#a96508;--bad:#c23b48;--shadow:0 8px 26px rgba(25,45,85,.07)}
+[data-theme="dark"]{--bg:#101827;--surface:#182437;--text:#eef3fb;--muted:#a7b4c8;--line:#2c3b52;--primary:#7da5ff;--primary2:#4f7fe9;--soft:#243656;--good:#4ac596;--warn:#f0b65c;--bad:#ff7e89;--shadow:0 8px 26px rgba(0,0,0,.2)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--bg)}
+.login-card{width:min(440px,100%);background:var(--surface);color:var(--text);border-radius:22px;padding:30px;border:1px solid var(--line);box-shadow:var(--shadow)}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:48px;height:48px;border-radius:14px;background:var(--primary);color:white;display:grid;place-items:center;font-weight:900;font-size:12px;flex-shrink:0}.brand h1{font-size:18px;margin:0}.brand p{margin:2px 0;color:var(--muted);font-size:12px}.login-card h2{margin:28px 0 5px}.muted{color:var(--muted)}.field{display:grid;gap:6px;margin:13px 0}.field label{font-weight:650;font-size:13px}.field input,.field select,.field textarea,.toolbar input,.toolbar select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 15%,transparent)}.field textarea{min-height:90px;resize:vertical}.btn{border:0;border-radius:10px;padding:10px 14px;background:var(--primary);color:white;font-weight:700}.btn:hover{filter:brightness(.96)}.btn.secondary{background:var(--soft);color:var(--primary)}.btn.danger{background:#fcebed;color:var(--bad)}.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}.btn.small{padding:6px 9px;font-size:12px}.full{width:100%}.demo-box{margin-top:18px;padding:13px;background:var(--bg);border:1px solid var(--line);border-radius:12px;font-size:12px}.demo-box strong{display:block;margin-bottom:5px}.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}.sidebar{background:var(--surface);border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:22px}.side-brand{padding:0 8px}.side-nav{display:grid;gap:5px}.nav-btn{border:0;background:transparent;color:var(--muted);text-align:left;padding:11px 12px;border-radius:10px;font-weight:650}.nav-btn.active,.nav-btn:hover{background:var(--soft);color:var(--primary)}.side-bottom{margin-top:auto;display:grid;gap:8px}.main{min-width:0}.topbar{height:72px;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;gap:12px;position:sticky;top:0;z-index:5}.topbar h2{font-size:18px;margin:0}.top-actions{display:flex;align-items:center;gap:10px}.avatar{width:36px;height:36px;border-radius:50%;background:var(--soft);color:var(--primary);display:grid;place-items:center;font-weight:800}.content{padding:28px;max-width:1500px;margin:auto}.welcome{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:22px}.welcome h1{margin:0 0 5px;font-size:25px}.welcome p{margin:0;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}.stat,.panel{background:var(--surface);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}.stat{padding:17px}.stat span{font-size:12px;color:var(--muted);font-weight:650}.stat strong{display:block;font-size:27px;margin-top:5px}.panel{padding:19px;margin-bottom:18px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.panel-head h3{margin:0;font-size:16px}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:13px}.toolbar input{max-width:260px}.toolbar select{max-width:150px}.table-wrap{width:100%;overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:690px}th,td{padding:12px 10px;text-align:left;border-bottom:1px solid var(--line);font-size:13px;vertical-align:middle}th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:color-mix(in srgb,var(--bg) 60%,var(--surface))}tr:last-child td{border-bottom:0}.status{display:inline-block;border-radius:30px;padding:4px 9px;font-size:11px;font-weight:750;background:var(--soft);color:var(--primary)}.status.Approved{background:#e4f6ee;color:#13784f}.status.Rejected{background:#fdebed;color:#b52e3b}.status.Pending,.status.Submitted{background:#fff3dc;color:#98600b}.status.Reviewed{background:#e9edff;color:#4659b8}.actions{display:flex;gap:5px;flex-wrap:wrap}.pagination{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:13px;color:var(--muted);font-size:12px}.pagination div{display:flex;gap:6px}.empty{text-align:center;padding:28px;color:var(--muted)}.grid-two{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}.notice{padding:12px;border-radius:10px;background:var(--soft);color:var(--text);margin:8px 0;font-size:13px}.modal-backdrop{position:fixed;inset:0;background:#07132699;display:grid;place-items:center;padding:18px;z-index:20}.modal{background:var(--surface);color:var(--text);width:min(620px,100%);max-height:92vh;overflow:auto;border-radius:18px;padding:22px;box-shadow:0 20px 60px #0004}.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.modal-head h2{font-size:19px;margin:0}.modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 13px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.toast{position:fixed;right:20px;bottom:20px;background:#14233b;color:white;padding:12px 17px;border-radius:11px;z-index:40;box-shadow:var(--shadow)}.mobile-menu{display:none}.small-note{font-size:12px;color:var(--muted)}.theme-toggle{white-space:nowrap}
+@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{position:fixed;z-index:10;left:-270px;top:0;bottom:0;width:250px;transition:left .2s;box-shadow:var(--shadow)}.sidebar.open{left:0}.mobile-menu{display:inline-flex}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.content{padding:20px}.topbar{padding:0 18px}.grid-two{grid-template-columns:1fr}}
+@media(max-width:540px){.stats{grid-template-columns:1fr 1fr;gap:9px}.stat{padding:13px}.stat strong{font-size:22px}.content{padding:14px}.welcome{display:block}.welcome .btn{margin-top:12px}.topbar{height:64px}.topbar h2{font-size:15px}.top-actions .user-label{display:none}.modal-grid{grid-template-columns:1fr}.login-card{padding:23px}.pagination{align-items:flex-start;flex-direction:column}}
+
+/* Professional UI refresh */
+:root{--shadow:0 10px 30px rgba(20,38,75,.075)}
+body{letter-spacing:.005em;background:linear-gradient(145deg,var(--bg),color-mix(in srgb,var(--bg) 92%,var(--primary) 8%))}
+.app{grid-template-columns:258px minmax(0,1fr)}
+.sidebar{padding:23px 16px;background:var(--surface);box-shadow:8px 0 28px rgba(20,38,75,.035);position:relative;z-index:6}
+.side-brand{padding:3px 8px 18px;border-bottom:1px solid var(--line)}
+.brand-mark{box-shadow:0 7px 18px rgba(36,87,197,.22);border-radius:12px}
+.side-nav{gap:7px}
+.nav-btn{display:flex;align-items:center;gap:11px;padding:12px 13px;border-radius:11px;transition:background .18s ease,color .18s ease,transform .18s ease}
+.nav-btn:hover{transform:translateX(2px)}
+.nav-btn.active{box-shadow:inset 3px 0 0 var(--primary);font-weight:750}
+.topbar{height:82px;padding:0 30px;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 4px 18px rgba(20,38,75,.025)}
+.topbar-left{display:flex;align-items:center;gap:13px;min-width:0}
+.page-heading{min-width:0}
+.page-heading h2{font-size:20px;font-weight:780;letter-spacing:-.025em}
+.eyebrow{font-size:9px;font-weight:800;letter-spacing:.13em;color:var(--muted);margin-bottom:2px}
+.back-btn{border:1px solid var(--line);background:var(--bg);color:var(--text);padding:8px 12px;border-radius:10px;font-weight:700;white-space:nowrap;transition:.18s}
+.back-btn:hover{background:var(--soft);border-color:var(--primary);color:var(--primary)}
+.top-navigation{display:flex;align-items:center;gap:5px;padding:10px 28px;background:var(--surface);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap;scrollbar-width:thin}
+.top-nav-link{border:0;background:transparent;color:var(--muted);padding:9px 12px;border-radius:9px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:7px;cursor:pointer;transition:.18s}
+.top-nav-link:hover{background:var(--bg);color:var(--text)}
+.top-nav-link.active{background:var(--soft);color:var(--primary)}
+.top-nav-link span{font-size:14px}
+.content{padding:30px;max-width:1560px}
+.welcome{align-items:center}
+.welcome h1{font-size:27px;letter-spacing:-.035em}
+.stat,.panel{border-radius:16px;transition:transform .18s ease,box-shadow .18s ease}
+.stat:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(25,45,85,.10)}
+.panel{padding:20px}
+.btn{border-radius:10px;font-weight:700;transition:transform .16s ease,box-shadow .16s ease,background .16s ease}
+.btn:hover{transform:translateY(-1px)}
+input,select,textarea{border-radius:10px!important}
+table{border-collapse:separate;border-spacing:0}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.055em}
+td,th{padding:13px 12px}
+.modal{border-radius:18px;box-shadow:0 24px 80px rgba(10,25,55,.25)}
+@media(max-width:900px){
+ .app{grid-template-columns:1fr}
+ .topbar{height:74px;padding:0 16px}
+ .top-navigation{padding:8px 14px;gap:3px}
+ .top-nav-link{padding:8px 10px}
+ .content{padding:20px}
+}
+@media(max-width:540px){
+ .topbar{padding:0 10px;gap:7px}
+ .topbar-left{gap:7px}
+ .page-heading h2{font-size:16px}
+ .eyebrow{font-size:8px}
+ .back-btn{padding:7px 9px}
+ .back-btn span{display:none}
+ .top-actions{gap:5px}
+ .top-actions .theme-toggle{padding:7px}
+ .top-actions .theme-toggle span{display:none}
+ .top-navigation{padding:7px 9px}
+ .top-nav-link{font-size:11px}
+ .content{padding:14px}
+}
+
+
+/* Left sidebar professional layout */
+.app{grid-template-columns:268px minmax(0,1fr)}
+.sidebar{position:sticky;top:0;height:100vh;overflow-y:auto;background:linear-gradient(180deg,#0f2557,#16327a 60%,#1b3f94);color:#fff;border-right:0;padding:22px 14px;gap:16px;box-shadow:6px 0 30px rgba(15,37,87,.18)}
+.sidebar .side-brand{border-bottom:1px solid rgba(255,255,255,.14);padding:2px 6px 18px;gap:11px}
+.sidebar .side-brand h1{color:#fff;font-size:16px}
+.sidebar .side-brand p{color:#b9c8ee}
+.sidebar .brand-mark{width:auto;height:auto;min-width:0;padding:9px 10px;border-radius:10px;background:#fff;color:#16327a;font-size:12px;font-weight:800;letter-spacing:.02em;white-space:nowrap;line-height:1;box-shadow:none}
+.sidebar .side-brand{flex-direction:column;align-items:flex-start;gap:10px}
+.login-card .brand-mark{width:auto;height:auto;padding:11px 12px;white-space:nowrap;line-height:1;font-size:13px;letter-spacing:.02em}
+.nav-label{font-size:10px;font-weight:800;letter-spacing:.14em;color:#8fa6dd;padding:4px 12px 0}
+.sidebar .side-nav{gap:4px}
+.sidebar .nav-btn{color:#c9d6f5;font-size:14px;font-weight:600;padding:11px 13px;border-radius:10px;width:100%}
+.sidebar .nav-btn:hover{background:rgba(255,255,255,.09);color:#fff;transform:none}
+.sidebar .nav-btn.active{background:#fff;color:#16327a;box-shadow:0 6px 16px rgba(0,0,0,.18);font-weight:750}
+.sidebar .side-bottom{border-top:1px solid rgba(255,255,255,.14);padding-top:14px}
+.user-card{display:flex;align-items:center;gap:10px;padding:6px}
+.user-card .avatar{background:rgba(255,255,255,.16);color:#fff;flex-shrink:0}
+.user-card .small-note{color:#b9c8ee;display:grid;line-height:1.3}
+.user-card .small-note strong{color:#fff;font-size:13px}
+.sidebar .btn.ghost{color:#fff;border-color:rgba(255,255,255,.28)}
+.sidebar .btn.ghost:hover{background:rgba(255,255,255,.1)}
+@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{position:fixed;height:auto;left:-290px;width:268px}.sidebar.open{left:0}}
+</style>
+</head>
+<body>
+<div id="loginScreen" class="login-wrap">
+ <div class="login-card">
+  <div class="brand"><div class="brand-mark">26RP00716</div><div><h1>Student Marks Appeal System</h1><p>Rwanda Polytechnic · Tumba College</p></div></div>
+  <h2>Welcome back</h2><p class="muted">Sign in to access your role-specific workspace.</p>
+  <form id="loginForm">
+   <div class="field"><label for="loginEmail">Email address</label><input id="loginEmail" type="email" required placeholder="name@example.com"></div>
+   <div class="field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" required placeholder="Enter password"></div>
+   <button class="btn full" type="submit">Sign in</button>
+  </form>
+  <div class="demo-box"><strong>Demo accounts · select one to autofill</strong>
+   <div class="toolbar" style="margin:8px 0 0">
+    <button class="btn small secondary" type="button" onclick="fillLogin('student')">Student</button>
+    <button class="btn small secondary" type="button" onclick="fillLogin('lecturer')">Lecturer</button>
+    <button class="btn small secondary" type="button" onclick="fillLogin('hod')">HOD</button>
+    <button class="btn small secondary" type="button" onclick="fillLogin('admin')">Admin</button>
+   </div>
+   <p class="small-note">Student: student@demo.com / Student123<br>Lecturer: lecturer@demo.com / Lecturer123<br>HOD: hod@demo.com / Hod123<br>Admin: admin@demo.com / Admin123</p>
+  </div>
+ </div>
+</div>
+<div id="appScreen" class="app hidden">
+ <aside id="sidebar" class="sidebar">
+  <div class="brand side-brand"><div class="brand-mark">26RP00716</div><div><h1>Marks Appeal</h1><p>RP Tumba College</p></div></div>
+  <div class="nav-label">MAIN MENU</div>
+  <nav id="navigation" class="side-nav"></nav>
+  <div class="side-bottom"><div class="user-card"><div class="avatar" id="sideAvatar">U</div><div class="small-note" id="sideUser"></div></div><button class="btn ghost full" onclick="logout()">↪ Log out</button></div>
+ </aside>
+ <main class="main">
+  <header class="topbar"><div class="topbar-left"><button class="btn ghost mobile-menu" onclick="toggleSidebar()" aria-label="Open menu">☰</button><button class="btn back-btn" onclick="goBack()" title="Go to previous page">← <span>Back</span></button><div class="page-heading"><div class="eyebrow">RP TUMBA COLLEGE · STUDENT SERVICES</div><h2 id="pageTitle">Dashboard</h2></div></div><div class="top-actions"><button class="btn ghost small theme-toggle" onclick="toggleTheme()">☾ <span id="themeText">Dark mode</span></button><span class="user-label muted" id="topUser"></span><div class="avatar" id="avatar">U</div></div></header>
+  <section class="content" id="pageContent"></section>
+ </main>
+</div>
+<div id="modalHost"></div><div id="toastHost"></div>
+<script>
+const DEMO={
+ student:{email:'student@demo.com',password:'Student123',role:'Student',name:'Demo Student'},
+ lecturer:{email:'lecturer@demo.com',password:'Lecturer123',role:'Lecturer',name:'Demo Lecturer'},
+ hod:{email:'hod@demo.com',password:'Hod123',role:'HOD',name:'Demo Head of Department'},
+ admin:{email:'admin@demo.com',password:'Admin123',role:'Administrator',name:'GIRIMPUNDU Ladegonda'}
+};
+const seed={
+ users:[
+ {id:1,name:'GIRIMPUNDU Ladegonda',email:'admin@demo.com',role:'Administrator',department:'ICT',password:'Admin123'},
+ {id:2,name:'Demo Student',email:'student@demo.com',role:'Student',department:'ICT',password:'Student123'},
+ {id:3,name:'Demo Lecturer',email:'lecturer@demo.com',role:'Lecturer',department:'ICT',password:'Lecturer123'},
+ {id:4,name:'Demo Head of Department',email:'hod@demo.com',role:'HOD',department:'ICT',password:'Hod123'},
+ {id:5,name:'Aline Uwase',email:'aline@demo.com',role:'Student',department:'Business',password:'Student123'},
+ {id:6,name:'Eric Niyonzima',email:'eric@demo.com',role:'Lecturer',department:'Business',password:'Lecturer123'}
+ ],
+ marks:[
+ {id:1,student:'Demo Student',studentEmail:'student@demo.com',course:'Software Engineering',code:'ITLSE801',score:68,semester:'Semester 1'},
+ {id:2,student:'Demo Student',studentEmail:'student@demo.com',course:'Database Systems',code:'ITDB801',score:74,semester:'Semester 1'},
+ {id:3,student:'Aline Uwase',studentEmail:'aline@demo.com',course:'Business Management',code:'BUMA801',score:59,semester:'Semester 1'}
+ ],
+ appeals:[
+ {id:1,reference:'MAP-2026-001',student:'Demo Student',studentEmail:'student@demo.com',course:'Software Engineering',code:'ITLSE801',currentMark:'68',reason:'I would like the examination mark to be reviewed.',document:'',status:'Submitted',lecturer:'Demo Lecturer',recommendation:'',decision:'',created:new Date().toISOString().slice(0,10)},
+ {id:2,reference:'MAP-2026-002',student:'Aline Uwase',studentEmail:'aline@demo.com',course:'Business Management',code:'BUMA801',currentMark:'59',reason:'Please verify the recorded coursework mark.',document:'',status:'Pending',lecturer:'Demo Lecturer',recommendation:'',decision:'',created:new Date().toISOString().slice(0,10)}
+ ],
+ departments:[{id:1,name:'ICT'},{id:2,name:'Business'}],
+ courses:[{id:1,name:'Software Engineering',code:'ITLSE801',department:'ICT'},{id:2,name:'Database Systems',code:'ITDB801',department:'ICT'},{id:3,name:'Business Management',code:'BUMA801',department:'Business'}],
+ notifications:[{id:1,message:'Welcome to the Student Marks Appeal System.',date:new Date().toISOString().slice(0,10)}],
+ logs:[]
+};
+let db=loadDB(),currentUser=null,currentPage='Dashboard',pageNum=1,pageSize=5,editing=null,navHistory=[];
+function loadDB(){try{return JSON.parse(localStorage.getItem('marksAppealDB'))||structuredClone(seed)}catch(e){return JSON.parse(JSON.stringify(seed))}}
+function saveDB(){localStorage.setItem('marksAppealDB',JSON.stringify(db))}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fillLogin(role){let u=DEMO[role];loginEmail.value=u.email;loginPassword.value=u.password}
+document.getElementById('loginForm').addEventListener('submit',e=>{e.preventDefault();let email=loginEmail.value.trim().toLowerCase(),password=loginPassword.value;let u=db.users.find(x=>x.email.toLowerCase()===email&&x.password===password);if(!u){toast('Invalid email or password. Try a demo account.');return}login(u)});
+function login(u){currentUser={...u};currentPage='Dashboard';pageNum=1;loginScreen.classList.add('hidden');appScreen.classList.remove('hidden');renderApp();log('Logged in');}
+function logout(){if(currentUser)log('Logged out');currentUser=null;appScreen.classList.add('hidden');loginScreen.classList.remove('hidden');loginPassword.value='';modalHost.innerHTML='';}
+function log(action){db.logs.unshift({id:Date.now(),user:currentUser?.name||'Guest',action,date:new Date().toLocaleString()});db.logs=db.logs.slice(0,100);saveDB()}
+function toast(msg){toastHost.innerHTML='<div class="toast">'+esc(msg)+'</div>';setTimeout(()=>toastHost.innerHTML='',2600)}
+function toggleTheme(){let root=document.documentElement;let next=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=next;localStorage.setItem('appealTheme',next);themeText.textContent=next==='dark'?'Light mode':'Dark mode'}
+if(localStorage.getItem('appealTheme')){document.documentElement.dataset.theme=localStorage.getItem('appealTheme')}
+function toggleSidebar(){sidebar.classList.toggle('open')}
+function allowedPages(){switch(currentUser.role){case'Student':return ['Dashboard','My Marks','My Appeals','Notifications'];case'Lecturer':return ['Dashboard','Assigned Appeals','Marks','Notifications'];case'HOD':return ['Dashboard','Appeal Decisions','Notifications'];default:return ['Dashboard','Users','Students','Lecturers','Departments','Courses','Marks','Appeals','Activity Logs']}}
+function renderApp(){
+ topUser.textContent=currentUser.name+' · '+currentUser.role;
+ sideUser.innerHTML='<strong>'+esc(currentUser.name)+'</strong><span>'+esc(currentUser.role)+'</span>';sideAvatar.textContent=currentUser.name.split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase();
+ avatar.textContent=currentUser.name.split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase();
+ const links=allowedPages();
+ document.getElementById('navigation').innerHTML=links.map(p=>`<button class="nav-btn ${p===currentPage?'active':''}" onclick="navigate('${p}')">${navIcon(p)} ${p}</button>`).join('');
+  renderPage();
+}
+function navIcon(p){return ({Dashboard:'▦', 'My Marks':'▤','My Appeals':'✎','Assigned Appeals':'▣','Appeal Decisions':'✓',Users:'♙',Students:'♧',Lecturers:'♜',Departments:'▥',Courses:'▣',Marks:'▤',Appeals:'✉',Notifications:'♢','Activity Logs':'◷'})[p]||'•'}
+function navigate(p){
+ if(!allowedPages().includes(p)||p===currentPage)return;
+ navHistory.push(currentPage);
+ currentPage=p;pageNum=1;
+ const side=document.getElementById('sidebar');if(side)side.classList.remove('open');
+ renderApp();
+}
+function goBack(){
+ if(navHistory.length){
+  currentPage=navHistory.pop();pageNum=1;renderApp();
+ }else if(currentPage!=='Dashboard'&&allowedPages().includes('Dashboard')){
+  currentPage='Dashboard';pageNum=1;renderApp();
+ }else{
+  toast('You are already on the first page.','info');
+ }
+}
+function renderPage(){pageTitle.textContent=currentPage;let c=pageContent;switch(currentPage){
+case'Dashboard':c.innerHTML=dashboard();break;
+case'My Marks':case'Marks':c.innerHTML=marksPage();break;
+case'My Appeals':case'Appeals':case'Assigned Appeals':case'Appeal Decisions':c.innerHTML=appealsPage();break;
+case'Users':c.innerHTML=usersPage();break;
+case'Students':c.innerHTML=peoplePage('Student');break;
+case'Lecturers':c.innerHTML=peoplePage('Lecturer');break;
+case'Departments':c.innerHTML=simplePage('departments','Department','name');break;
+case'Courses':c.innerHTML=simplePage('courses','Course','name,code,department');break;
+case'Notifications':c.innerHTML=notificationsPage();break;
+case'Activity Logs':c.innerHTML=logsPage();break;
+default:c.innerHTML=dashboard()
+}}
+function statsCard(label,value,sub=''){return `<div class="stat"><span>${label}</span><strong>${value}</strong><div class="small-note">${sub}</div></div>`}
+function dashboard(){let role=currentUser.role,appeals=visibleAppeals(),pending=appeals.filter(a=>!['Approved','Rejected'].includes(a.status)).length,approved=appeals.filter(a=>a.status==='Approved').length,rejected=appeals.filter(a=>a.status==='Rejected').length;let cards=role==='Student'?[statsCard('My marks',db.marks.filter(m=>m.studentEmail===currentUser.email).length,'Available records'),statsCard('My appeals',appeals.length,'Submitted requests'),statsCard('In progress',pending,'Awaiting review'),statsCard('Decisions',approved+rejected,'Completed appeals')]:role==='Lecturer'?[statsCard('Assigned appeals',appeals.length,'Appeals assigned to you'),statsCard('Awaiting review',appeals.filter(a=>a.status==='Submitted'||a.status==='Pending').length,'Need attention'),statsCard('Reviewed',appeals.filter(a=>a.recommendation).length,'Recommendations recorded'),statsCard('Total marks',db.marks.length,'Across the system')]:role==='HOD'?[statsCard('For decision',appeals.filter(a=>a.recommendation&&!a.decision).length,'Lecturer reviewed'),statsCard('Approved',approved,'Final decisions'),statsCard('Rejected',rejected,'Final decisions'),statsCard('Total appeals',appeals.length,'Visible records')]:[statsCard('Users',db.users.length,'Registered accounts'),statsCard('Appeals',db.appeals.length,'All submissions'),statsCard('Pending',db.appeals.filter(a=>!['Approved','Rejected'].includes(a.status)).length,'Awaiting decision'),statsCard('Courses',db.courses.length,'Course records')];
+return `<div class="welcome"><div><h1>Good day, ${esc(currentUser.name.split(' ')[0])} 👋</h1><p>Welcome to your ${esc(role)} workspace. Manage your work from one place.</p></div>${role==='Student'?'<button class="btn" onclick="openForm(\'appeal\')">＋ Submit appeal</button>':''}</div><div class="stats">${cards.join('')}</div><div class="grid-two"><div class="panel"><div class="panel-head"><h3>${role==='Student'?'Recent marks and appeals':'Appeal overview'}</h3><span class="small-note">Live system data</span></div>${role==='Student'?miniMarks():miniAppeals()}</div><div class="panel"><div class="panel-head"><h3>Quick actions</h3></div><div class="notice">Use the navigation to access your role-specific tools. Your access is limited to your assigned responsibilities.</div><div class="actions" style="margin-top:14px">${quickActions(role)}</div><div class="notice"><strong>Workflow:</strong><br>Student submission → Lecturer review → HOD final decision → Student notification.</div></div></div>`
+}
+function quickActions(r){let p=r==='Student'?['My Marks','My Appeals']:r==='Lecturer'?['Assigned Appeals','Marks']:r==='HOD'?['Appeal Decisions']:['Users','Marks','Appeals','Courses'];return p.map(x=>`<button class="btn secondary small" onclick="navigate('${x}')">${x}</button>`).join('')}
+function visibleAppeals(){if(currentUser.role==='Student')return db.appeals.filter(a=>a.studentEmail===currentUser.email);if(currentUser.role==='Lecturer')return db.appeals.filter(a=>!a.lecturer||a.lecturer===currentUser.name);if(currentUser.role==='HOD')return db.appeals;return db.appeals}
+function miniMarks(){let rows=db.marks.filter(m=>m.studentEmail===currentUser.email).slice(0,4);return rows.length?`<div class="table-wrap"><table><tr><th>Course</th><th>Code</th><th>Mark</th></tr>${rows.map(m=>`<tr><td>${esc(m.course)}</td><td>${esc(m.code)}</td><td>${esc(m.score)}%</td></tr>`).join('')}</table></div>`:'<div class="empty">No marks available yet.</div>'}
+function miniAppeals(){let rows=visibleAppeals().slice(0,4);return rows.length?`<div class="table-wrap"><table><tr><th>Reference</th><th>Course</th><th>Status</th></tr>${rows.map(a=>`<tr><td>${esc(a.reference)}</td><td>${esc(a.course)}</td><td>${status(a.status)}</td></tr>`).join('')}</table></div>`:'<div class="empty">No appeals to display.</div>'}
+function status(s){return `<span class="status ${esc(s)}">${esc(s)}</span>`}
+function marksPage(){let own=currentUser.role==='Student';let rows=db.marks.filter(m=>!own||m.studentEmail===currentUser.email);return `<div class="welcome"><div><h1>${own?'My academic marks':'Marks management'}</h1><p>${own?'Review your recorded marks.':'View and manage academic marks.'}</p></div>${currentUser.role==='Administrator'?'<button class="btn" onclick="openForm(\'mark\')">＋ Add mark</button>':''}</div><div class="panel"><div class="toolbar"><input id="tableSearch" placeholder="Search course, student or code..." oninput="renderTable('marksTable',this.value)"><span class="small-note">${rows.length} record(s)</span></div><div id="marksTable">${marksTable(rows)}</div></div>`}
+function marksTable(rows){return paginatedTable(rows,['Student','Course','Code','Mark','Semester'],m=>`<td>${esc(m.student)}</td><td>${esc(m.course)}</td><td>${esc(m.code)}</td><td>${esc(m.score)}%</td><td>${esc(m.semester||'')}</td>`,currentUser.role==='Administrator'?(m=>`<button class="btn small secondary" onclick="openForm('mark',${m.id})">Edit</button> <button class="btn small danger" onclick="removeRecord('marks',${m.id})">Delete</button>`):null)}
+function appealsPage(){let rows=visibleAppeals();let title=currentPage;return `<div class="welcome"><div><h1>${title}</h1><p>Track and process student marks appeal requests.</p></div>${currentUser.role==='Student'?'<button class="btn" onclick="openForm(\'appeal\')">＋ Submit appeal</button>':''}</div><div class="panel"><div class="toolbar"><input id="tableSearch" placeholder="Search reference, student or course..." oninput="renderTable('appealsTable',this.value)"><select id="statusFilter" onchange="renderTable('appealsTable',document.getElementById('tableSearch')?.value||'')"><option value="">All statuses</option><option>Submitted</option><option>Pending</option><option>Reviewed</option><option>Approved</option><option>Rejected</option></select><span class="small-note">${rows.length} appeal(s)</span></div><div id="appealsTable">${appealsTable(rows)}</div></div>`}
+function appealsTable(rows){return paginatedTable(rows,['Reference','Student','Course','Date','Status','Actions'],a=>`<td><strong>${esc(a.reference)}</strong></td><td>${esc(a.student)}</td><td>${esc(a.course)}</td><td>${esc(a.created||'')}</td><td>${status(a.status)}</td><td>${appealActions(a)}</td>`)}
+function appealActions(a){let r=currentUser.role,buttons=`<button class="btn small secondary" onclick="viewAppeal(${a.id})">View</button>`;if(r==='Student'&&a.status==='Submitted')buttons+=` <button class="btn small secondary" onclick="openForm('appeal',${a.id})">Edit</button>`;if(r==='Lecturer'&&!a.recommendation)buttons+=` <button class="btn small" onclick="reviewAppeal(${a.id})">Review</button>`;if(r==='HOD'&&a.recommendation&&!a.decision)buttons+=` <button class="btn small" onclick="decideAppeal(${a.id},'Approved')">Approve</button> <button class="btn small danger" onclick="decideAppeal(${a.id},'Rejected')">Reject</button>`;if(r==='Administrator')buttons+=` <button class="btn small secondary" onclick="openForm('appeal',${a.id})">Edit</button> <button class="btn small danger" onclick="removeRecord('appeals',${a.id})">Delete</button>`;return buttons}
+function usersPage(){return `<div class="welcome"><div><h1>User management</h1><p>Create and manage accounts for the four system roles.</p></div><button class="btn" onclick="openForm('user')">＋ Add user</button></div><div class="panel"><div class="toolbar"><input id="tableSearch" placeholder="Search name, email or role..." oninput="renderTable('usersTable',this.value)"></div><div id="usersTable">${usersTable(db.users)}</div></div>`}
+function usersTable(rows){return paginatedTable(rows,['Name','Email','Role','Department','Actions'],u=>`<td>${esc(u.name)}</td><td>${esc(u.email)}</td><td>${esc(u.role)}</td><td>${esc(u.department||'')}</td><td><button class="btn small secondary" onclick="openForm('user',${u.id})">Edit</button> <button class="btn small danger" onclick="removeRecord('users',${u.id})">Delete</button></td>`)}
+function peoplePage(role){let rows=db.users.filter(u=>u.role===role);return `<div class="welcome"><div><h1>${role} records</h1><p>Manage ${role.toLowerCase()} accounts.</p></div><button class="btn" onclick="openForm('user',null,'${role}')">＋ Add ${role.toLowerCase()}</button></div><div class="panel"><div class="toolbar"><input id="tableSearch" placeholder="Search name or email..." oninput="renderTable('peopleTable',this.value)"></div><div id="peopleTable">${usersTable(rows)}</div></div>`}
+function simplePage(key,label,fields){let rows=db[key];return `<div class="welcome"><div><h1>${label} management</h1><p>Add, update, view and remove ${label.toLowerCase()} records.</p></div><button class="btn" onclick="openForm('${key}')">＋ Add ${label.toLowerCase()}</button></div><div class="panel"><div class="toolbar"><input id="tableSearch" placeholder="Search ${label.toLowerCase()}..." oninput="renderTable('simpleTable',this.value)"></div><div id="simpleTable">${simpleTable(key,rows)}</div></div>`}
+function simpleTable(key,rows){let cols=key==='departments'?['Department']:['Course','Code','Department'];return paginatedTable(rows,cols,m=>key==='departments'?`<td>${esc(m.name)}</td>`:`<td>${esc(m.name)}</td><td>${esc(m.code)}</td><td>${esc(m.department)}</td>`,m=>`<button class="btn small secondary" onclick="openForm('${key}',${m.id})">Edit</button> <button class="btn small danger" onclick="removeRecord('${key}',${m.id})">Delete</button>`)}
+function notificationsPage(){let rows=db.notifications.filter(n=>currentUser.role==='Administrator'||!n.email||n.email===currentUser.email);return `<div class="welcome"><div><h1>Notifications</h1><p>Updates about appeal activity and system events.</p></div></div><div class="panel">${rows.length?rows.map(n=>`<div class="notice"><strong>${esc(n.message)}</strong><div class="small-note">${esc(n.date||'')}</div></div>`).join(''):'<div class="empty">No notifications yet.</div>'}</div>`}
+function logsPage(){return `<div class="welcome"><div><h1>Activity logs</h1><p>Recent actions performed in the system.</p></div></div><div class="panel">${db.logs.length?paginatedTable(db.logs,['User','Action','Date'],l=>`<td>${esc(l.user)}</td><td>${esc(l.action)}</td><td>${esc(l.date)}</td>`):'<div class="empty">No activity recorded yet.</div>'}</div>`}
+function paginatedTable(rows,headers,rowFn,actionFn){let start=(pageNum-1)*pageSize,subset=rows.slice(start,start+pageSize),totalPages=Math.max(1,Math.ceil(rows.length/pageSize));return `${rows.length?`<div class="table-wrap"><table><thead><tr>${headers.concat(actionFn?['Actions']:[]).map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${subset.map(x=>`<tr>${rowFn(x)}${actionFn?`<td><div class="actions">${actionFn(x)}</div></td>`:''}</tr>`).join('')}</tbody></table></div>`:'<div class="empty">No records found. Use the Add button to create your first record.</div>'}<div class="pagination"><span>Showing ${rows.length?start+1:0}–${Math.min(start+pageSize,rows.length)} of ${rows.length} records</span><div><select aria-label="Rows per page" onchange="pageSize=Number(this.value);pageNum=1;renderPage()"><option ${pageSize===5?'selected':''}>5</option><option ${pageSize===10?'selected':''}>10</option><option ${pageSize===20?'selected':''}>20</option></select><button class="btn ghost small" ${pageNum<=1?'disabled':''} onclick="pageNum--;renderPage()">Previous</button><span style="padding:6px">${pageNum}/${totalPages}</span><button class="btn ghost small" ${pageNum>=totalPages?'disabled':''} onclick="pageNum++;renderPage()">Next</button></div></div>`}
+function renderTable(id,query){let key=id==='usersTable'?'users':id==='peopleTable'?(currentPage==='Students'?'users':'users'):id==='marksTable'?'marks':id==='appealsTable'?'appeals':currentPage==='Departments'?'departments':'courses';let rows=key==='users'?db.users.filter(u=>currentPage==='Students'?u.role==='Student':currentPage==='Lecturers'?u.role==='Lecturer':true):db[key];if(id==='appealsTable'){rows=visibleAppeals();let s=statusFilter?.value||'';if(s)rows=rows.filter(a=>a.status===s)}let q=(query||'').toLowerCase();if(q)rows=rows.filter(x=>Object.values(x).some(v=>String(v).toLowerCase().includes(q)));let target=id==='usersTable'||id==='peopleTable'?'users':id==='marksTable'?'marks':id==='appealsTable'?'appeals':key;let html=target==='users'?usersTable(rows):target==='marks'?marksTable(rows):target==='appeals'?appealsTable(rows):simpleTable(target,rows);document.getElementById(id).innerHTML=html}
+function openForm(type,id=null,forcedRole=null){editing=id?{type,id}:null;let record=id?db[type==='user'?'users':type==='mark'?'marks':type==='appeal'?'appeals':type][(db[type==='user'?'users':type==='mark'?'marks':type==='appeal'?'appeals':type].findIndex(x=>x.id===id))]:null;let title=(id?'Edit ':'Add ')+({user:'user',mark:'mark',appeal:'appeal',departments:'department',courses:'course'}[type]||type);let fields='';
+const input=(name,label,value='',kind='text',required=true,opts=null)=>`<div class="field"><label>${label}${required?' *':''}</label>${opts?`<select name="${name}" ${required?'required':''}>${opts.map(o=>`<option value="${esc(o)}" ${value===o?'selected':''}>${esc(o)}</option>`).join('')}</select>`:kind==='textarea'?`<textarea name="${name}" ${required?'required':''}>${esc(value)}</textarea>`:`<input name="${name}" type="${kind}" value="${esc(value)}" ${required?'required':''} ${kind==='number'?'min="0"':''}>`}</div>`;
+if(type==='user')fields=input('name','Full name',record?.name)+input('email','Email address',record?.email,'email')+input('role','User role',record?.role||forcedRole||'Student','text',true,['Student','Lecturer','HOD','Administrator'])+input('department','Department',record?.department||'ICT')+input('password','Password',record?.password||'','text',true);
+if(type==='mark')fields=input('student','Student name',record?.student)+input('studentEmail','Student email',record?.studentEmail,'email')+input('course','Course name',record?.course)+input('code','Course code',record?.code)+input('score','Mark (%)',record?.score??'','number')+input('semester','Semester',record?.semester||'Semester 1');
+if(type==='appeal')fields=input('student','Student name',record?.student||currentUser.name)+input('studentEmail','Student email',record?.studentEmail||currentUser.email,'email')+input('course','Course name',record?.course)+input('code','Course code',record?.code)+input('currentMark','Current mark',record?.currentMark,'text')+input('reason','Reason for appeal',record?.reason,'textarea')+input('document','Supporting document name / link (optional)',record?.document||'','text',false);
+if(type==='departments')fields=input('name','Department name',record?.name);
+if(type==='courses')fields=input('name','Course name',record?.name)+input('code','Course code',record?.code)+input('department','Department',record?.department||'ICT');
+modalHost.innerHTML=`<div class="modal-backdrop" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modal-head"><h2>${title}</h2><button class="btn ghost small" onclick="closeModal()">✕</button></div><p class="small-note">Fields marked * are required. Enter your own information below.</p><form id="recordForm"><div class="modal-grid">${fields}</div><div class="modal-actions"><button type="button" class="btn ghost" onclick="closeModal()">Cancel</button><button class="btn" type="submit">Save record</button></div></form></div></div>`;
+recordForm.onsubmit=e=>{e.preventDefault();let data=Object.fromEntries(new FormData(e.target).entries());if(type==='mark'){data.score=Number(data.score);if(data.score>100){toast('Mark must be between 0 and 100.');return}}if(type==='user'&&db.users.some(u=>u.email.toLowerCase()===data.email.toLowerCase()&&u.id!==id)){toast('That email address is already in use.');return}
+let key=type==='user'?'users':type==='mark'?'marks':type==='appeal'?'appeals':type;let list=db[key];if(id){let idx=list.findIndex(x=>x.id===id);list[idx]={...list[idx],...data};}else{data.id=Math.max(0,...list.map(x=>Number(x.id)||0))+1;if(type==='appeal'){data.reference='MAP-'+new Date().getFullYear()+'-'+String(data.id).padStart(3,'0');data.status='Submitted';data.lecturer=db.users.find(u=>u.role==='Lecturer')?.name||'';data.recommendation='';data.decision='';data.created=new Date().toISOString().slice(0,10)}list.push(data)}
+saveDB();log((id?'Updated ':'Added ')+type+' record');closeModal();renderPage();toast('Record saved successfully.')};
+}
+function closeModal(){modalHost.innerHTML=''}
+function removeRecord(key,id){let record=db[key].find(x=>x.id===id);if(!record)return;if(!confirm('Delete this record? This action cannot be undone.'))return;db[key]=db[key].filter(x=>x.id!==id);saveDB();log('Deleted '+key+' record');renderPage();toast('Record deleted.')}
+function viewAppeal(id){let a=db.appeals.find(x=>x.id===id);if(!a)return;modalHost.innerHTML=`<div class="modal-backdrop" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modal-head"><h2>Appeal ${esc(a.reference)}</h2><button class="btn ghost small" onclick="closeModal()">✕</button></div><div class="notice"><strong>Status:</strong> ${status(a.status)}</div><p><strong>Student:</strong> ${esc(a.student)}</p><p><strong>Course:</strong> ${esc(a.course)} (${esc(a.code)})</p><p><strong>Current mark:</strong> ${esc(a.currentMark)}</p><p><strong>Reason:</strong><br>${esc(a.reason)}</p><p><strong>Supporting document:</strong> ${esc(a.document||'Not provided')}</p><p><strong>Lecturer recommendation:</strong> ${esc(a.recommendation||'Not yet submitted')}</p><p><strong>HOD decision:</strong> ${esc(a.decision||'Not yet decided')}</p><div class="modal-actions"><button class="btn" onclick="closeModal()">Close</button></div></div></div>`}
+function reviewAppeal(id){let a=db.appeals.find(x=>x.id===id);if(!a)return;modalHost.innerHTML=`<div class="modal-backdrop"><div class="modal"><div class="modal-head"><h2>Lecturer review</h2><button class="btn ghost small" onclick="closeModal()">✕</button></div><p class="small-note">${esc(a.reference)} · ${esc(a.student)} · ${esc(a.course)}</p><form id="reviewForm"><div class="field"><label>Recommendation *</label><select name="recommendation" required><option value="">Choose recommendation</option><option>Recommend approval</option><option>Recommend rejection</option><option>Further verification required</option></select></div><div class="field"><label>Review comments *</label><textarea name="comments" required placeholder="Enter your review findings..."></textarea></div><div class="modal-actions"><button type="button" class="btn ghost" onclick="closeModal()">Cancel</button><button class="btn">Submit review</button></div></form></div></div>`;reviewForm.onsubmit=e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));a.recommendation=d.recommendation+' — '+d.comments;a.status='Reviewed';saveDB();log('Reviewed appeal '+a.reference);notify(a.studentEmail,'Your appeal '+a.reference+' has been reviewed and forwarded to the HOD.');closeModal();renderPage();toast('Recommendation submitted.')}}
+function decideAppeal(id,decision){let a=db.appeals.find(x=>x.id===id);if(!a||!confirm('Confirm final decision: '+decision+'?'))return;a.decision=decision;a.status=decision;saveDB();log(decision+' appeal '+a.reference);notify(a.studentEmail,'Your appeal '+a.reference+' has been '+decision.toLowerCase()+'.');renderPage();toast('Final decision saved and student notified.')}
+function notify(email,message){db.notifications.unshift({id:Date.now(),email,message,date:new Date().toLocaleString()});saveDB()}
+</script>
+</body>
+</html>
